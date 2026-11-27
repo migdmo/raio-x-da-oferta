@@ -385,6 +385,17 @@ class Resultado:
     citacoes_descartadas: list[str]
 
 
+def resultado_de_dict(d: dict) -> Resultado:
+    """Reconstrói um Resultado salvo em JSON (modo demonstração, sem chamar a IA)."""
+    return Resultado(
+        componentes=[Componente(**c) for c in d["componentes"]],
+        alertas=[Alerta(**a) for a in d["alertas"]],
+        resumo=d["resumo"],
+        trechos=d["trechos"],
+        citacoes_descartadas=d["citacoes_descartadas"],
+    )
+
+
 def montar_resumo(config: ConfigOferta, componentes: list[Componente]) -> dict[str, str]:
     para_sempre = [c.nome for c in componentes if c.tipo == "vitalicio"]
     expira = [f"{c.nome} ({c.prazo})" if c.prazo else c.nome for c in componentes if c.tipo == "com_prazo"]

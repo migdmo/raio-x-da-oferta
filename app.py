@@ -1,15 +1,32 @@
+import json
 import os
+from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
 
+from avaliar import GABARITO
 from exemplos import EXEMPLOS, ler_texto
-from raio_x import ConfigOferta, analisar, criar_analisador
+from raio_x import ConfigOferta, analisar, criar_analisador, resultado_de_dict
 
 # --- Configuração -----------------------------------------------------------
 MODELO = "gpt-4.1-mini"  # coleta de trechos (tarefa de cópia: o modelo menor dá conta)
 MODELO_RACIOCINIO = "gpt-4.1"  # análise: com o mini, os resultados variavam muito (ver CLAUDE.md)
 LIMITE_CARACTERES = 40_000  # evita textos gigantes (custo e lentidão)
+
+# Modo demonstração: ao clicar num exemplo, a tela mostra um resultado salvo (sem gastar tokens).
+# Usamos a 1ª rodada de cada avaliação: uma rodada representativa, não a melhor.
+PASTA = Path(__file__).parent
+DEMO = {
+    False: (  # casos usados nos ajustes dos prompts
+        PASTA / "resultados" / "v4_41_r1",
+        "Resultado salvo de uma rodada. Placar das 4 rodadas: 3, 3, 4, 3 de 4.",
+    ),
+    True: (  # caso novo, não usado nos ajustes
+        PASTA / "resultados" / "lycurgo_v4_41_r1",
+        "Resultado salvo de uma rodada. Este caso novo acertou em 1 das 2 rodadas.",
+    ),
+}
 
 TIPOS_COBRANCA = {
     "Compra única": "compra_unica",
@@ -41,9 +58,31 @@ PADRAO = {
     "parcelas": 1,
     "valor_parcela": 0.0,
     "nota": "",
+    "origem": None,  # "salvo" (modo demonstração) ou "ao_vivo"
+    "exemplo": None,
 }
 for chave, valor in PADRAO.items():
     st.session_state.setdefault(chave, valor)
+
+
+def carregar_salvo(nome: str):
+    """Lê o resultado salvo da v4 para um exemplo. Devolve None se o arquivo não existir."""
+    ex = EXEMPLOS[nome]
+    pasta, _ = DEMO[bool(ex.get("caso_novo"))]
+    arquivo = pasta / ex["arquivo"].replace(".txt", ".json")
+    if not arquivo.exists():
+        return None
+    return resultado_de_dict(json.loads(arquivo.read_text(encoding="utf-8")))
+
+
+def ao_editar():
+    """Se o usuário mexe no texto ou na configuração, o resultado salvo deixa de valer para a tela."""
+    if st.session_state.get("origem") == "salvo":
+        st.session_state.pop("resultado", None)
+        st.session_state.origem = None
+        st.session_state.nota = (
+            "Você alterou o exemplo. O resultado salvo foi ocultado: use **Analisar ao vivo** para analisar esta versão."
+        )
 
 
 def carregar_exemplo(nome: str):
@@ -59,7 +98,14 @@ def carregar_exemplo(nome: str):
     st.session_state.parcelas = cfg["parcelas"]
     st.session_state.valor_parcela = cfg["valor_parcela"]
     st.session_state.nota = f"Exemplo carregado: **{nome}**. {ex['nota']}"
-    st.session_state.pop("resultado", None)
+    st.session_state.exemplo = nome
+    salvo = carregar_salvo(nome)
+    if salvo is None:
+        st.session_state.pop("resultado", None)
+        st.session_state.origem = None
+    else:
+        st.session_state.resultado = salvo
+        st.session_state.origem = "salvo"
 
 
 # --- Barra lateral -----------------------------------------------------------
@@ -90,10 +136,6 @@ st.caption(
     "e quanto custa no total, com a prova de cada ponto na própria página."
 )
 
-if not api_key:
-    st.error("Chave da OpenAI não encontrada. Confira o arquivo .env (OPENAI_API_KEY=...).")
-    st.stop()
-
 if st.session_state.nota:
     st.info(st.session_state.nota)
 
@@ -102,24 +144,31 @@ col_texto, col_config = st.columns([3, 2])
 
 with col_texto:
     st.subheader("1. Página de vendas")
-    st.text_area("Cole o texto completo (abra o FAQ antes de copiar)", key="texto", height=420)
+    st.text_area("Cole o texto completo (abra o FAQ antes de copiar)", key="texto", height=420, on_change=ao_editar)
 
 with col_config:
     st.subheader("2. Configuração da oferta")
     st.caption("Como a oferta está cadastrada na plataforma.")
-    st.selectbox("Tipo de cobrança", list(TIPOS_COBRANCA), key="tipo")
-    st.checkbox("Acesso vitalício", key="vitalicio")
+    st.selectbox("Tipo de cobrança", list(TIPOS_COBRANCA), key="tipo", on_change=ao_editar)
+    st.checkbox("Acesso vitalício", key="vitalicio", on_change=ao_editar)
     if not st.session_state.vitalicio:
-        st.number_input("Prazo de acesso (meses)", min_value=1, max_value=120, step=1, key="meses")
-    st.checkbox("Renova automaticamente", key="renova")
-    st.number_input("Preço à vista (R$)", min_value=0.0, step=1.0, format="%.2f", key="a_vista")
+        st.number_input("Prazo de acesso (meses)", min_value=1, max_value=120, step=1, key="meses", on_change=ao_editar)
+    st.checkbox("Renova automaticamente", key="renova", on_change=ao_editar)
+    st.number_input("Preço à vista (R$)", min_value=0.0, step=1.0, format="%.2f", key="a_vista", on_change=ao_editar)
     c1, c2 = st.columns(2)
-    c1.number_input("Parcelas", min_value=1, max_value=24, step=1, key="parcelas")
-    c2.number_input("Valor da parcela (R$)", min_value=0.0, step=1.0, format="%.2f", key="valor_parcela")
+    c1.number_input("Parcelas", min_value=1, max_value=24, step=1, key="parcelas", on_change=ao_editar)
+    c2.number_input("Valor da parcela (R$)", min_value=0.0, step=1.0, format="%.2f", key="valor_parcela", on_change=ao_editar)
 
 # --- Análise -----------------------------------------------------------------
-if st.button("Analisar oferta", type="primary"):
+st.caption(
+    "Os exemplos da barra lateral abrem com um resultado salvo, sem gastar tokens. "
+    "Para texto colado, ou para rodar de novo, use a análise ao vivo (chama a OpenAI)."
+)
+if st.button("Analisar ao vivo (gasta tokens)", type="primary"):
     texto = st.session_state.texto
+    if not api_key:
+        st.error("Chave da OpenAI não encontrada. Confira o arquivo .env (OPENAI_API_KEY=...).")
+        st.stop()
     if not texto.strip():
         st.error("Cole o texto da página antes de analisar.")
         st.stop()
@@ -143,6 +192,7 @@ if st.button("Analisar oferta", type="primary"):
         try:
             coletor, raciocinador = obter_analisador(api_key)
             st.session_state.resultado = analisar(texto, config, coletor, raciocinador)
+            st.session_state.origem = "ao_vivo"
         except Exception as erro:  # mostra o erro na tela em vez de quebrar o app
             st.error(f"Erro na análise: {erro}")
             st.stop()
@@ -151,6 +201,20 @@ if st.button("Analisar oferta", type="primary"):
 resultado = st.session_state.get("resultado")
 if resultado:
     st.divider()
+    if st.session_state.get("origem") == "salvo":
+        nome = st.session_state.exemplo
+        _, placar = DEMO[bool(EXEMPLOS[nome].get("caso_novo"))]
+        contagem = {"contradicao": 0, "lacuna": 0, "informacao": 0}
+        for a in resultado.alertas:
+            contagem[a.tipo] += 1
+        bateu = GABARITO[nome]["ok"](contagem)
+        st.info(
+            f"📁 **{placar}**  \n"
+            f"Nesta rodada: {'✅ bateu' if bateu else '❌ não bateu'} com o gabarito. "
+            f"Esperado: {GABARITO[nome]['descricao']}."
+        )
+    else:
+        st.caption("⚡ Análise ao vivo, feita agora. O resultado pode variar entre rodadas.")
     st.subheader("3. Resumo da oferta")
     r = resultado.resumo
     a, b = st.columns(2)

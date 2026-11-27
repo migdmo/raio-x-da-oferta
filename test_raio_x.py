@@ -166,6 +166,22 @@ def test_regra_lacuna_so_com_sinal_de_recorrencia():
     assert rodar(sinal=True, fim=True) == []
 
 
+def test_modo_demonstracao_carrega_resultados_salvos():
+    """Todo exemplo da barra lateral tem um resultado salvo da v4 que volta a ser um Resultado."""
+    import json
+    from pathlib import Path
+
+    from raio_x import Resultado, resultado_de_dict
+
+    pasta = Path(__file__).parent / "resultados"
+    for nome, ex in EXEMPLOS.items():
+        rodada = "lycurgo_v4_41_r1" if ex.get("caso_novo") else "v4_41_r1"
+        arquivo = pasta / rodada / ex["arquivo"].replace(".txt", ".json")
+        r = resultado_de_dict(json.loads(arquivo.read_text(encoding="utf-8")))
+        assert isinstance(r, Resultado) and r.trechos, nome
+        assert any(a.tipo == "informacao" for a in r.alertas), nome  # todos têm o aviso do total parcelado
+
+
 def test_sem_trechos_nao_chama_segunda_etapa():
     raciocinador = Falso(Raciocinio(componentes=[], alertas=[]))
     r = analisar("Página sem nada relevante.", config(parcelas=1, valor_parcela=997.0),
