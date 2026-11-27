@@ -2,6 +2,10 @@
 
 Protótipo do Desafio de Inovação YouShop 2027.
 
+**Aplicativo publicado:** https://raio-x-da-oferta-mkeyakxxzsryqrqzbgdzrl.streamlit.app/
+
+Os exemplos da barra lateral abrem com resultados salvos e não gastam tokens. A análise ao vivo é opcional.
+
 ## O problema
 Antes de pagar por um produto digital, o comprador não consegue saber com clareza o que é para sempre, o que expira, o que renova e quanto vai pagar no total.
 Essas informações ficam espalhadas no texto livre da página de vendas (título, tabelas, FAQ), às vezes se contradizem, e as plataformas não revisam a oferta antes de publicar.
