@@ -166,20 +166,34 @@ def test_regra_lacuna_so_com_sinal_de_recorrencia():
     assert rodar(sinal=True, fim=True) == []
 
 
-def test_modo_demonstracao_carrega_resultados_salvos():
-    """Todo exemplo da barra lateral tem um resultado salvo da v4 que volta a ser um Resultado."""
+def test_modo_demonstracao_carrega_todas_as_rodadas_salvas():
+    """Todo exemplo tem um resultado salvo da v4 em cada rodada registrada, e ele volta a ser um Resultado."""
     import json
-    from pathlib import Path
 
+    from exemplos import RODADAS, arquivo_rodada
     from raio_x import Resultado, resultado_de_dict
 
-    pasta = Path(__file__).parent / "resultados"
-    for nome, ex in EXEMPLOS.items():
-        rodada = "lycurgo_v4_41_r1" if ex.get("caso_novo") else "v4_41_r1"
-        arquivo = pasta / rodada / ex["arquivo"].replace(".txt", ".json")
-        r = resultado_de_dict(json.loads(arquivo.read_text(encoding="utf-8")))
-        assert isinstance(r, Resultado) and r.trechos, nome
-        assert any(a.tipo == "informacao" for a in r.alertas), nome  # todos têm o aviso do total parcelado
+    assert set(RODADAS) == set(EXEMPLOS)
+    for nome in EXEMPLOS:
+        for n in range(1, len(RODADAS[nome]) + 1):
+            r = resultado_de_dict(json.loads(arquivo_rodada(nome, n).read_text(encoding="utf-8")))
+            assert isinstance(r, Resultado) and r.trechos, (nome, n)
+            assert any(a.tipo == "informacao" for a in r.alertas), (nome, n)  # aviso do total parcelado
+
+
+def test_rodada_padrao_e_a_mais_frequente_com_empate_na_menor():
+    from exemplos import acertos, rodada_padrao
+
+    assert rodada_padrao("Facial Academy — Black Vitalícia") == 2  # "só a renovação" aparece em r2 e r4
+    assert rodada_padrao("Pilates Club") == 1
+    assert rodada_padrao("Super Combo Vitalício") == 1  # empate 2 × 2: a de número menor
+    assert rodada_padrao("Lycurgo Vitalícia") == 1  # empate 1 × 1: a de número menor
+    assert acertos("Facial Academy — Black Vitalícia") == (1, 4)
+    assert acertos("Lycurgo Vitalícia") == (1, 2)
+    # o placar estrito por rodada (3, 3, 4, 3 de 4) bate com o registro do CLAUDE.md
+    from exemplos import RODADAS
+    ajuste = [n for n, ex in EXEMPLOS.items() if not ex.get("caso_novo")]
+    assert [sum(RODADAS[n][i]["bateu"] for n in ajuste) for i in range(4)] == [3, 3, 4, 3]
 
 
 def test_sem_trechos_nao_chama_segunda_etapa():

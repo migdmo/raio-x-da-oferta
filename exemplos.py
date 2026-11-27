@@ -72,3 +72,61 @@ EXEMPLOS = {
 
 def ler_texto(nome: str) -> str:
     return (PASTA / EXEMPLOS[nome]["arquivo"]).read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Rodadas salvas da v4 (modo demonstração)
+# ---------------------------------------------------------------------------
+# Conferência ESTRITA, feita à mão, de cada rodada salva (ver "Registro de avaliações" no CLAUDE.md).
+# "categoria" agrupa rodadas com o mesmo resultado; "bateu" diz se a rodada bate com o gabarito
+# no critério estrito (o alerta fala do problema certo), e não só na contagem do avaliar.py.
+RODADAS = {
+    "Facial Academy — Black Vitalícia": [
+        {"categoria": "nenhuma das 2 contradições", "bateu": False},
+        {"categoria": "só a contradição da renovação", "bateu": False},
+        {"categoria": "as 2 contradições", "bateu": True},
+        {"categoria": "só a contradição da renovação", "bateu": False},  # o grupo virou lacuna
+    ],
+    "Pilates Club": [
+        {"categoria": "contradição + lacuna", "bateu": True},
+        {"categoria": "contradição + lacuna", "bateu": True},
+        {"categoria": "contradição + lacuna", "bateu": True},
+        {"categoria": "contradição + lacuna + 1 contradição extra (plausível)", "bateu": True},
+    ],
+    "Super Combo Vitalício": [
+        {"categoria": "só a lacuna leve do CF+ (tolerada)", "bateu": True},
+        {"categoria": "nenhum alerta de prazo", "bateu": True},
+        {"categoria": "só a lacuna leve do CF+ (tolerada)", "bateu": True},
+        {"categoria": "nenhum alerta de prazo", "bateu": True},
+    ],
+    "Sobremesas na Travessa": [
+        {"categoria": "só o aviso do total parcelado", "bateu": True},
+    ] * 4,
+    "Lycurgo Vitalícia": [
+        {"categoria": "falso positivo de preço (aluno × não aluno)", "bateu": False},
+        {"categoria": "só o aviso do total parcelado", "bateu": True},
+    ],
+}
+
+
+def arquivo_rodada(nome: str, rodada: int) -> Path:
+    """Caminho do JSON salvo de um exemplo numa rodada (1, 2, ...)."""
+    ex = EXEMPLOS[nome]
+    pasta = f"lycurgo_v4_41_r{rodada}" if ex.get("caso_novo") else f"v4_41_r{rodada}"
+    return Path(__file__).parent / "resultados" / pasta / ex["arquivo"].replace(".txt", ".json")
+
+
+def rodada_padrao(nome: str) -> int:
+    """A rodada que mostra o resultado mais frequente do caso. Em empate, a de número menor."""
+    rodadas = RODADAS[nome]
+    freq = {}
+    for r in rodadas:
+        freq[r["categoria"]] = freq.get(r["categoria"], 0) + 1
+    maior = max(freq.values())
+    return min(i for i, r in enumerate(rodadas, 1) if freq[r["categoria"]] == maior)
+
+
+def acertos(nome: str) -> tuple[int, int]:
+    """(rodadas que bateram com o gabarito no critério estrito, total de rodadas)."""
+    rodadas = RODADAS[nome]
+    return sum(r["bateu"] for r in rodadas), len(rodadas)

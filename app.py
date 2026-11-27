@@ -1,12 +1,11 @@
 import json
 import os
-from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
 
 from avaliar import GABARITO
-from exemplos import EXEMPLOS, ler_texto
+from exemplos import EXEMPLOS, RODADAS, acertos, arquivo_rodada, ler_texto, rodada_padrao
 from raio_x import ConfigOferta, analisar, criar_analisador, resultado_de_dict
 
 # --- Configuração -----------------------------------------------------------
@@ -14,19 +13,10 @@ MODELO = "gpt-4.1-mini"  # coleta de trechos (tarefa de cópia: o modelo menor d
 MODELO_RACIOCINIO = "gpt-4.1"  # análise: com o mini, os resultados variavam muito (ver CLAUDE.md)
 LIMITE_CARACTERES = 40_000  # evita textos gigantes (custo e lentidão)
 
-# Modo demonstração: ao clicar num exemplo, a tela mostra um resultado salvo (sem gastar tokens).
-# Usamos a 1ª rodada de cada avaliação: uma rodada representativa, não a melhor.
-PASTA = Path(__file__).parent
-DEMO = {
-    False: (  # casos usados nos ajustes dos prompts
-        PASTA / "resultados" / "v4_41_r1",
-        "Resultado salvo de uma rodada. Placar das 4 rodadas: 3, 3, 4, 3 de 4.",
-    ),
-    True: (  # caso novo, não usado nos ajustes
-        PASTA / "resultados" / "lycurgo_v4_41_r1",
-        "Resultado salvo de uma rodada. Este caso novo acertou em 1 das 2 rodadas.",
-    ),
-}
+# Modo demonstração: ao clicar num exemplo, a tela mostra uma rodada salva da v4 (sem gastar tokens).
+# A rodada padrão é a que mostra o resultado MAIS FREQUENTE do caso (não a melhor); o seletor
+# deixa ver as outras. Ver exemplos.py (RODADAS, rodada_padrao).
+PLACAR_GERAL = "Placar geral da v4 nos 4 casos de ajuste (critério estrito), rodadas 1 a 4: 3, 3, 4, 3 de 4."
 
 TIPOS_COBRANCA = {
     "Compra única": "compra_unica",
@@ -65,14 +55,19 @@ for chave, valor in PADRAO.items():
     st.session_state.setdefault(chave, valor)
 
 
-def carregar_salvo(nome: str):
-    """Lê o resultado salvo da v4 para um exemplo. Devolve None se o arquivo não existir."""
-    ex = EXEMPLOS[nome]
-    pasta, _ = DEMO[bool(ex.get("caso_novo"))]
-    arquivo = pasta / ex["arquivo"].replace(".txt", ".json")
+def carregar_salvo(nome: str, rodada: int):
+    """Lê o resultado salvo da v4 para um exemplo e uma rodada. Devolve None se o arquivo não existir."""
+    arquivo = arquivo_rodada(nome, rodada)
     if not arquivo.exists():
         return None
     return resultado_de_dict(json.loads(arquivo.read_text(encoding="utf-8")))
+
+
+def trocar_rodada():
+    """Chamada pelo seletor: mostra outra rodada salva do mesmo exemplo."""
+    salvo = carregar_salvo(st.session_state.exemplo, st.session_state.rodada)
+    if salvo is not None:
+        st.session_state.resultado = salvo
 
 
 def ao_editar():
@@ -99,7 +94,8 @@ def carregar_exemplo(nome: str):
     st.session_state.valor_parcela = cfg["valor_parcela"]
     st.session_state.nota = f"Exemplo carregado: **{nome}**. {ex['nota']}"
     st.session_state.exemplo = nome
-    salvo = carregar_salvo(nome)
+    st.session_state.rodada = rodada_padrao(nome)
+    salvo = carregar_salvo(nome, st.session_state.rodada)
     if salvo is None:
         st.session_state.pop("resultado", None)
         st.session_state.origem = None
@@ -203,15 +199,28 @@ if resultado:
     st.divider()
     if st.session_state.get("origem") == "salvo":
         nome = st.session_state.exemplo
-        _, placar = DEMO[bool(EXEMPLOS[nome].get("caso_novo"))]
-        contagem = {"contradicao": 0, "lacuna": 0, "informacao": 0}
-        for a in resultado.alertas:
-            contagem[a.tipo] += 1
-        bateu = GABARITO[nome]["ok"](contagem)
+        rodadas = RODADAS[nome]
+        bateram, total = acertos(nome)
+        padrao = rodada_padrao(nome)
+        st.radio(
+            "Rodada salva",
+            options=list(range(1, total + 1)),
+            format_func=lambda n: f"{n} (padrão)" if n == padrao else str(n),
+            key="rodada",
+            horizontal=True,
+            on_change=trocar_rodada,
+        )
+        atual = rodadas[st.session_state.rodada - 1]
         st.info(
-            f"📁 **{placar}**  \n"
-            f"Nesta rodada: {'✅ bateu' if bateu else '❌ não bateu'} com o gabarito. "
-            f"Esperado: {GABARITO[nome]['descricao']}."
+            f"📁 **Este caso bateu com o gabarito em {bateram} de {total} rodadas. "
+            f"Troque a rodada para ver a variação.**  \n"
+            f"Rodada {st.session_state.rodada}: {'✅ bateu' if atual['bateu'] else '❌ não bateu'} "
+            f"({atual['categoria']}). Esperado: {GABARITO[nome]['descricao']}."
+        )
+        st.caption(
+            f"A rodada padrão ({padrao}) é a que mostra o resultado mais frequente deste caso, não a melhor. "
+            "Conferência estrita, feita à mão: o alerta precisa apontar o problema certo."
+            + ("" if EXEMPLOS[nome].get("caso_novo") else f" {PLACAR_GERAL}")
         )
     else:
         st.caption("⚡ Análise ao vivo, feita agora. O resultado pode variar entre rodadas.")
