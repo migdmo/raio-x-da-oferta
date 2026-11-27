@@ -1,0 +1,117 @@
+{
+  "componentes": [
+    {
+      "nome": "Pacote principal (todos os cursos)",
+      "tipo": "vitalicio",
+      "prazo": "vitalício / para sempre",
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "todos os meus cursos em uma única oferta e com acesso vitalício",
+        "Acesso para sempre",
+        "Black Friday  ✦  59% OFF  ✦  5 cursos + 3 bônus  ✦  Acesso vitalício  ✦  Até 30 de novembro",
+        "Todos os cursos com acesso vitalício. Você paga uma vez e nunca mais perde o acesso.",
+        "Lycurgo Vitalícia\n\nPara sempre\n\nR$ 997, uma única vez",
+        "Em 10 anos, a Lycurgo Vitalícia sai por menos de R$ 100 por ano. É menos de R$ 9 por mês.",
+        "E, depois desses 10 anos, você continua estudando, sem pagar nada a mais.",
+        "Você paga uma vez e nunca mais perde o acesso. Sem mensalidade, sem renovação e sem prazo para terminar. Você estuda no seu ritmo, pelo resto da vida.",
+        "Você paga uma vez e nunca mais perde o acesso. Sem mensalidade, sem renovação e sem prazo para terminar."
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": true
+    },
+    {
+      "nome": "Bônus 1 - 3 sessões de mentoria online",
+      "tipo": "com_prazo",
+      "prazo": "3 meses",
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Bônus\n\n01\n\n3 sessões de mentoria online\nDurante 3 meses, vamos ter um encontro online por mês, somente com os alunos da Lycurgo Vitalícia."
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": true
+    },
+    {
+      "nome": "Bônus 2 - Imersão Vozes de Influência",
+      "tipo": "com_prazo",
+      "prazo": "2 dias",
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Bônus\n\n02\n\nImersão Vozes de Influência\nSão 2 dias de imersão para você aprender a se posicionar nas redes sociais e ser uma voz de influência que prega o evangelho."
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": true
+    },
+    {
+      "nome": "Bônus 3 - Curso de Hebraico bíblico",
+      "tipo": "nao_informado",
+      "prazo": null,
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Bônus\n\n03\n\nCurso de Hebraico bíblico com o Pr. Paulo Won"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    }
+  ],
+  "alertas": [
+    {
+      "tipo": "contradicao",
+      "origem": "IA",
+      "titulo": "Preços diferentes apresentados para a mesma oferta",
+      "explicacao": "Os trechos [10] e [11] apresentam o preço de 12x de R$ 98,32 ou R$ 997 à vista, que batem com a configuração. Porém, os trechos [12] e [13] mostram 12x de R$ 68,73 ou R$ 697 à vista, sem explicar se são para outra oferta ou condição. Isso pode confundir o comprador sobre o valor real da oferta.",
+      "citacoes": [
+        "12x de R$ 98,32*",
+        "ou R$ 997,00 à vista",
+        "12x de R$ 68,73*",
+        "ou R$ 697,00 à vista"
+      ]
+    },
+    {
+      "tipo": "informacao",
+      "origem": "Regra",
+      "titulo": "Total parcelado: R$ 1.179,84 (18% acima do à vista)",
+      "explicacao": "12x de R$ 98,32 somam R$ 1.179,84, contra R$ 997,00 à vista. Mostre o total ao lado da parcela.",
+      "citacoes": []
+    }
+  ],
+  "resumo": {
+    "Para sempre": "Pacote principal (todos os cursos)",
+    "Expira": "Bônus 1 - 3 sessões de mentoria online (3 meses); Bônus 2 - Imersão Vozes de Influência (2 dias)",
+    "Renova": "Não, segundo a configuração da oferta.",
+    "Total": "R$ 997,00 à vista ou 12x de R$ 98,32 = R$ 1.179,84",
+    "Sem informação de prazo": "Bônus 3 - Curso de Hebraico bíblico"
+  },
+  "trechos": [
+    "todos os meus cursos em uma única oferta e com acesso vitalício",
+    "Acesso para sempre",
+    "Black Friday  ✦  59% OFF  ✦  5 cursos + 3 bônus  ✦  Acesso vitalício  ✦  Até 30 de novembro",
+    "Lycurgo Academy\nDe R$ 678/ano",
+    "Fundamentos para a Defesa da Fé\nDe R$ 197",
+    "Manual Cristão Anti-Ideologia\nDe R$ 397",
+    "Apologética para Crianças\nDe R$ 197",
+    "Gravação da Mentoria Intelectus\nDe R$ 997",
+    "Todos os cursos com acesso vitalício. Você paga uma vez e nunca mais perde o acesso.",
+    "12x de R$ 98,32*",
+    "ou R$ 997,00 à vista",
+    "12x de R$ 68,73*",
+    "ou R$ 697,00 à vista",
+    "Se você comprasse todos os cursos separadamente, com acesso por um ano, precisaria renovar tudo a cada ano para continuar estudando.",
+    "Acesso\n\nInvestimento\n\nTodos os cursos, com acesso por 1 ano\n\n1 ano\n\nR$ 2.466",
+    "Todos os cursos, renovando por 10 anos\n\n10 anos\n\nR$ 24.660",
+    "Lycurgo Vitalícia\n\nPara sempre\n\nR$ 997, uma única vez",
+    "Em 10 anos, a Lycurgo Vitalícia sai por menos de R$ 100 por ano. É menos de R$ 9 por mês.",
+    "E, depois desses 10 anos, você continua estudando, sem pagar nada a mais.",
+    "Se você já é meu aluno, a conta fica ainda melhor: menos de R$ 6 por mês.",
+    "✓  Lycurgo Academy: R$ 678/ano",
+    "✓  Fundamentos para a Defesa da Fé: R$ 197",
+    "✓  Manual Cristão Anti-Ideologia: R$ 397",
+    "✓  Apologética para Crianças: R$ 197",
+    "✓  Gravação da Mentoria Intelectus: R$ 997",
+    "Bônus\n\n01\n\n3 sessões de mentoria online\nDurante 3 meses, vamos ter um encontro online por mês, somente com os alunos da Lycurgo Vitalícia.",
+    "Bônus\n\n02\n\nImersão Vozes de Influência\nSão 2 dias de imersão para você aprender a se posicionar nas redes sociais e ser uma voz de influência que prega o evangelho.",
+    "Bônus\n\n03\n\nCurso de Hebraico bíblico com o Pr. Paulo Won",
+    "Você paga uma vez e nunca mais perde o acesso. Sem mensalidade, sem renovação e sem prazo para terminar. Você estuda no seu ritmo, pelo resto da vida.",
+    "Você paga uma vez e nunca mais perde o acesso. Sem mensalidade, sem renovação e sem prazo para terminar."
+  ],
+  "citacoes_descartadas": []
+}

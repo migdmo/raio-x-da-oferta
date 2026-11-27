@@ -66,8 +66,15 @@ def carregar_exemplo(nome: str):
 with st.sidebar:
     st.header("Exemplos reais")
     st.caption("Páginas de vendas auditadas em novembro de 2026.")
-    for nome in EXEMPLOS:
+    for nome, ex in EXEMPLOS.items():
+        if ex.get("caso_novo"):
+            continue
         st.button(nome, on_click=carregar_exemplo, args=(nome,), use_container_width=True)
+    novos = [nome for nome, ex in EXEMPLOS.items() if ex.get("caso_novo")]
+    if novos:
+        st.caption("Caso novo, não usado nos ajustes:")
+        for nome in novos:
+            st.button(f"🆕 {nome}", on_click=carregar_exemplo, args=(nome,), use_container_width=True)
     st.divider()
     st.caption(
         "O Raio-X **sinaliza**; uma pessoa de Operações **decide**. "

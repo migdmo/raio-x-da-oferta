@@ -26,7 +26,7 @@ Quatro páginas reais, cada uma com um gabarito definido à mão:
   - O caso Facial Academy é instável: a contradição sobre renovação aparece em 3 de 4 rodadas, mas a do bônus de 1 ano somado em 3 anos só apareceu em 1.
   - O resultado varia entre rodadas, mesmo com `temperature=0`.
   - Os mesmos 4 casos serviram para ajustar os prompts **e** para avaliar, então o placar é otimista.
-  - O teste numa página nova, não usada nos ajustes, ainda está pendente.
+  - Teste de generalização numa página nova (Lycurgo Vitalícia), não usada nos ajustes: **1 de 2 rodadas**. Sobre prazo e renovação, não houve falso alerta em nenhuma das duas. Numa rodada, a IA apontou como contradição os preços diferentes para aluno e não aluno, que a página explica (falso positivo).
 
 O detalhe de cada versão e rodada está no `CLAUDE.md` ("Registro de avaliações"); os resultados, em `resultados/`.
 

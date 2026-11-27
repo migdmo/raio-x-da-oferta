@@ -53,6 +53,20 @@ EXEMPLOS = {
         },
         "nota": "Configuração do checkout (Hotmart): compra única, 1 ano de acesso.",
     },
+    # Teste de generalização: esta página NÃO foi usada para ajustar os prompts.
+    "Lycurgo Vitalícia": {
+        "arquivo": "lycurgo_vitalicia.txt",
+        "config": {
+            "tipo_cobranca": "compra_unica",
+            "prazo_meses": None,
+            "renova_automaticamente": False,
+            "preco_a_vista": 997.00,
+            "parcelas": 12,
+            "valor_parcela": 98.32,
+        },
+        "nota": "Caso novo, não usado nos ajustes dos prompts (teste de generalização). Compra única, vitalício.",
+        "caso_novo": True,
+    },
 }
 
 

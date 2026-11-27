@@ -1,0 +1,11 @@
+Modelos: coleta=gpt-4.1-mini, raciocínio=gpt-4.1
+
+❌ Lycurgo Vitalícia
+   esperado: sem contradição e sem lacuna de prazo (o FAQ define 'vitalício'); só o aviso do total parcelado
+   obtido:   {'contradicao': 1, 'lacuna': 0, 'informacao': 1} | trechos verificados: 30 | descartados: 0
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (3047, 1194), 'gpt-4.1-2025-04-14': (3009, 1121)} | custo ≈ US$ 0.0181
+   - [contradicao / IA] Preços diferentes apresentados para a mesma oferta
+   - [informacao / Regra] Total parcelado: R$ 1.179,84 (18% acima do à vista)
+
+Resultado: 0 de 1 casos de acordo com o gabarito.
+Custo da rodada ≈ US$ 0.0181 (média por análise ≈ US$ 0.0181)

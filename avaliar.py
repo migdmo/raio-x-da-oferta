@@ -3,6 +3,9 @@
 Uso:  python avaliar.py
       MODELO_RACIOCINIO=gpt-4.1-mini python avaliar.py   (troca o modelo da etapa de raciocínio; padrão: gpt-4.1)
       PASTA_RESULTADOS=resultados/rodada1 python avaliar.py
+      CASOS=novos python avaliar.py        (só os casos novos, não usados nos ajustes)
+      CASOS=todos python avaliar.py        (todos)   |   CASOS=lycurgo,pilates (parte do nome)
+      Sem CASOS: roda os 4 casos usados nos ajustes dos prompts.
 Precisa da chave no .env (OPENAI_API_KEY). Salva cada resultado em resultados/<exemplo>.json
 (ou na pasta indicada) e mostra os tokens gastos e o custo aproximado.
 """
@@ -36,7 +39,28 @@ GABARITO = {
         "descricao": "sem contradição e sem lacuna; só o aviso do total parcelado",
         "ok": lambda c: c["contradicao"] == 0 and c["lacuna"] == 0,
     },
+    # Teste de generalização (página não usada nos ajustes).
+    "Lycurgo Vitalícia": {
+        "descricao": "sem contradição e sem lacuna de prazo (o FAQ define 'vitalício'); só o aviso do total parcelado",
+        "ok": lambda c: c["contradicao"] == 0 and c["lacuna"] == 0,
+    },
 }
+
+
+def escolher_casos(filtro: str) -> list[str]:
+    """Sem filtro: os casos de ajuste. 'novos': só os casos novos. 'todos': tudo. Senão, partes do nome."""
+    filtro = filtro.strip().lower()
+    if not filtro:
+        return [n for n, ex in EXEMPLOS.items() if not ex.get("caso_novo")]
+    if filtro == "todos":
+        return list(EXEMPLOS)
+    if filtro == "novos":
+        return [n for n, ex in EXEMPLOS.items() if ex.get("caso_novo")]
+    partes = [p.strip() for p in filtro.split(",") if p.strip()]
+    casos = [n for n in EXEMPLOS if any(p in n.lower() for p in partes)]
+    if not casos:
+        raise SystemExit(f"Nenhum caso corresponde a CASOS={filtro!r}. Casos: {', '.join(EXEMPLOS)}")
+    return casos
 
 
 # Preço da OpenAI em US$ por 1 milhão de tokens (entrada, entrada em cache, saída).
@@ -76,10 +100,15 @@ def main():
     pasta.mkdir(parents=True, exist_ok=True)
     acertos = 0
     custo_total = 0.0
+    casos = escolher_casos(os.getenv("CASOS", ""))
 
-    for nome, ex in EXEMPLOS.items():
+    for nome in casos:
+        ex = EXEMPLOS[nome]
+        texto = ler_texto(nome)
+        if not texto.strip():
+            raise SystemExit(f"O arquivo exemplos/{ex['arquivo']} está vazio.")
         with get_usage_metadata_callback() as uso:
-            r = analisar(ler_texto(nome), ConfigOferta(**ex["config"]), coletor, raciocinador)
+            r = analisar(texto, ConfigOferta(**ex["config"]), coletor, raciocinador)
         custo = custo_usd(uso.usage_metadata)
         custo_total += custo
         contagem = {"contradicao": 0, "lacuna": 0, "informacao": 0}
@@ -99,8 +128,8 @@ def main():
         arquivo = pasta / (ex["arquivo"].replace(".txt", ".json"))
         arquivo.write_text(json.dumps(asdict(r), ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"\nResultado: {acertos} de {len(EXEMPLOS)} casos de acordo com o gabarito.")
-    print(f"Custo da rodada ≈ US$ {custo_total:.4f} (média por análise ≈ US$ {custo_total / len(EXEMPLOS):.4f})")
+    print(f"\nResultado: {acertos} de {len(casos)} casos de acordo com o gabarito.")
+    print(f"Custo da rodada ≈ US$ {custo_total:.4f} (média por análise ≈ US$ {custo_total / len(casos):.4f})")
 
 
 if __name__ == "__main__":
