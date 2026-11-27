@@ -1,0 +1,121 @@
+{
+  "componentes": [
+    {
+      "nome": "Plano Black da Facial Class (produto principal)",
+      "tipo": "vitalicio",
+      "prazo": "vitalício",
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Seu acesso vitalício ao plano mais completo, o Plano Black da Facial Class: a plataforma de HOF da Facial Academy, com centenas de aulas, uma aula nova toda semana, dezenas de formações já disponíveis e acesso às novas formações.",
+        "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+        "Garantir acesso vitalício",
+        "Alunos e Ex-alunos\n\n12x de\nR$ 486,85\nou R$ 4.997 à vista",
+        "Não alunos\n\n12x de\nR$ 588,89\nou R$ 5.997 à vista"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": true
+    },
+    {
+      "nome": "Grupo de suporte no WhatsApp",
+      "tipo": "nao_informado",
+      "prazo": null,
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores R$ 3.997/ano"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Passaporte do Scale Experience",
+      "tipo": "nao_informado",
+      "prazo": null,
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Passaporte do Scale Experience, presencial R$ 1.200,00 —",
+        "Passaporte: R$ 1.200 grátis na Black Vitalícia"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Voucher na Dra. Cherie (10% de desconto)",
+      "tipo": "nao_informado",
+      "prazo": null,
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Voucher na Dra. Cherie 10% de desconto"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Formações inclusas (Bioestimuladores PRO, Profhilo, etc.)",
+      "tipo": "nao_informado",
+      "prazo": null,
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Bioestimuladores PRO R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+        "Profhilo R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+        "Marketing Criativo R$ 997,00 R$ 997,00 R$ 997,00",
+        "Ultraformer Facial R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+        "Facial Planning R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+        "Como atrair seguidores e transformá-los em pacientes R$ 997,00 R$ 997,00 R$ 997,00",
+        "Intercorrências na HOF R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+        "Expert em Lábios 2.0 R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+        "Como captar e converter clientes todos os dias R$ 997,00 R$ 997,00 R$ 997,00",
+        "Vendas 10x na HOF R$ 997,00 R$ 997,00 R$ 997,00",
+        "Fotografia na HOF R$ 997,00 R$ 997,00 R$ 997,00",
+        "HArmonyCa Performance R$ 1.997,00 R$ 1.997,00 R$ 1.997,00"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    }
+  ],
+  "alertas": [
+    {
+      "tipo": "informacao",
+      "origem": "Regra",
+      "titulo": "Total parcelado: R$ 7.066,68 (18% acima do à vista)",
+      "explicacao": "12x de R$ 588,89 somam R$ 7.066,68, contra R$ 5.997,00 à vista. Mostre o total ao lado da parcela.",
+      "citacoes": []
+    }
+  ],
+  "resumo": {
+    "Para sempre": "Plano Black da Facial Class (produto principal)",
+    "Expira": "Nada é descrito com prazo.",
+    "Renova": "Não, segundo a configuração da oferta.",
+    "Total": "R$ 5.997,00 à vista ou 12x de R$ 588,89 = R$ 7.066,68",
+    "Sem informação de prazo": "Grupo de suporte no WhatsApp; Passaporte do Scale Experience; Voucher na Dra. Cherie (10% de desconto); Formações inclusas (Bioestimuladores PRO, Profhilo, etc.)"
+  },
+  "trechos": [
+    "Seu acesso vitalício ao plano mais completo, o Plano Black da Facial Class: a plataforma de HOF da Facial Academy, com centenas de aulas, uma aula nova toda semana, dezenas de formações já disponíveis e acesso às novas formações.",
+    "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+    "Garantir acesso vitalício",
+    "Facial Class Black para sempre: +320 aulas e uma aula nova toda semana R$ 4.997/ano",
+    "Alunos e Ex-alunos\n\n12x de\nR$ 486,85\nou R$ 4.997 à vista",
+    "Não alunos\n\n12x de\nR$ 588,89\nou R$ 5.997 à vista",
+    "Como faço para cancelar minha assinatura?\nNa assinatura anual e Black, você permanece pelo período de 1 ano e, depois disso, a renovação é automática. Não há reembolso para períodos parcialmente não utilizados. Para cancelar, acesse o painel financeiro na plataforma ou fale com o suporte.",
+    "Plano Anual Black: R$ 4.997,00 à vista. Nesta Black Friday, o Black Vitalício sai por pagamento único — veja a oferta.",
+    "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores R$ 3.997/ano",
+    "Passaporte do Scale Experience, presencial R$ 1.200,00 —",
+    "Passaporte: R$ 1.200 grátis na Black Vitalícia",
+    "Facial Class Black\nAssinatura anual: +320 aulas e uma aula nova toda semana R$ 4.997,00 R$ 4.997,00 R$ 4.997,00",
+    "Bioestimuladores PRO R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+    "Profhilo R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+    "Marketing Criativo R$ 997,00 R$ 997,00 R$ 997,00",
+    "Ultraformer Facial R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+    "Facial Planning R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+    "Como atrair seguidores e transformá-los em pacientes R$ 997,00 R$ 997,00 R$ 997,00",
+    "Intercorrências na HOF R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+    "Expert em Lábios 2.0 R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+    "Como captar e converter clientes todos os dias R$ 997,00 R$ 997,00 R$ 997,00",
+    "Vendas 10x na HOF R$ 997,00 R$ 997,00 R$ 997,00",
+    "Fotografia na HOF R$ 997,00 R$ 997,00 R$ 997,00",
+    "HArmonyCa Performance R$ 1.997,00 R$ 1.997,00 R$ 1.997,00",
+    "Voucher na Dra. Cherie 10% de desconto"
+  ],
+  "citacoes_descartadas": [
+    "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores.\n\n1 ano de acesso ao grupo\nVendido à parte por R$ 3.997 por ano aqui, incluso"
+  ]
+}

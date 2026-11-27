@@ -1,0 +1,77 @@
+{
+  "componentes": [
+    {
+      "nome": "Clube (produto principal)",
+      "tipo": "com_prazo",
+      "prazo": "12 meses",
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "A assinatura mensal criada pela fisioterapeuta Daniela Martins para quem já domina o método mas precisa de organização, repertório e segurança no dia a dia.",
+        "Sem mensalidade — acesso anual completo",
+        "Plano Anual",
+        "12 meses no Clube",
+        "12x de\nR$ 30,80\nno cartão · R$ 297,00 anual",
+        "O plano é anual, com valor único de R$ 297,00. Você pode pagar à vista no Pix ou no cartão, ou parcelar em até 12x de R$ 30,80 no cartão (com os juros do parcelamento do cartão)."
+      ],
+      "sinal_de_recorrencia": true,
+      "fim_do_prazo_explicado": false
+    }
+  ],
+  "alertas": [
+    {
+      "tipo": "contradicao",
+      "origem": "IA",
+      "titulo": "Contradição entre assinatura mensal e acesso anual sem mensalidade",
+      "explicacao": "O trecho [1] chama o produto de 'assinatura mensal', sugerindo cobrança recorrente, mas os trechos [2], [3] e [11] afirmam que não há mensalidade, que o plano é anual e o valor é único. Isso pode confundir o comprador sobre a forma de cobrança.",
+      "citacoes": [
+        "A assinatura mensal criada pela fisioterapeuta Daniela Martins para quem já domina o método mas precisa de organização, repertório e segurança no dia a dia.",
+        "Sem mensalidade — acesso anual completo",
+        "Plano Anual",
+        "O plano é anual, com valor único de R$ 297,00. Você pode pagar à vista no Pix ou no cartão, ou parcelar em até 12x de R$ 30,80 no cartão (com os juros do parcelamento do cartão)."
+      ]
+    },
+    {
+      "tipo": "lacuna",
+      "origem": "Regra",
+      "titulo": "A página não diz o que acontece com \"Clube (produto principal)\" quando o prazo (12 meses) acaba",
+      "explicacao": "A página fala em assinatura, plano ou valor por período, mas não diz se, no fim do prazo, o acesso termina, renova ou gera nova cobrança. O comprador fica sem saber.",
+      "citacoes": [
+        "A assinatura mensal criada pela fisioterapeuta Daniela Martins para quem já domina o método mas precisa de organização, repertório e segurança no dia a dia.",
+        "Sem mensalidade — acesso anual completo",
+        "Plano Anual",
+        "12 meses no Clube",
+        "12x de\nR$ 30,80\nno cartão · R$ 297,00 anual",
+        "O plano é anual, com valor único de R$ 297,00. Você pode pagar à vista no Pix ou no cartão, ou parcelar em até 12x de R$ 30,80 no cartão (com os juros do parcelamento do cartão)."
+      ]
+    },
+    {
+      "tipo": "informacao",
+      "origem": "Regra",
+      "titulo": "Total parcelado: R$ 368,64 (24% acima do à vista)",
+      "explicacao": "12x de R$ 30,72 somam R$ 368,64, contra R$ 297,00 à vista. Mostre o total ao lado da parcela.",
+      "citacoes": []
+    }
+  ],
+  "resumo": {
+    "Para sempre": "Nada é descrito como vitalício.",
+    "Expira": "Clube (produto principal) (12 meses)",
+    "Renova": "Não, segundo a configuração da oferta.",
+    "Total": "R$ 297,00 à vista ou 12x de R$ 30,72 = R$ 368,64",
+    "Sem informação de prazo": ""
+  },
+  "trechos": [
+    "A assinatura mensal criada pela fisioterapeuta Daniela Martins para quem já domina o método mas precisa de organização, repertório e segurança no dia a dia.",
+    "Sem mensalidade — acesso anual completo",
+    "Plano Anual",
+    "12 meses no Clube",
+    "12x de\nR$ 30,80\nno cartão · R$ 297,00 anual",
+    "Equivale a R$ 1,01 por dia",
+    "Cartão em até 12x · Pix à vista também aceito",
+    "Acesso imediato · Garantia de 7 dias",
+    "Garantia incondicional de 7 dias",
+    "Se em até 7 dias após a compra você decidir que o Clube não é para você, devolvemos 100% do valor pago. Sem perguntas, sem burocracia. Você assume zero risco financeiro.",
+    "O plano é anual, com valor único de R$ 297,00. Você pode pagar à vista no Pix ou no cartão, ou parcelar em até 12x de R$ 30,80 no cartão (com os juros do parcelamento do cartão).",
+    "Acesso liberado imediatamente após a confirmação do pagamento."
+  ],
+  "citacoes_descartadas": []
+}

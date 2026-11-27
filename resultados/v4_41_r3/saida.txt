@@ -1,0 +1,34 @@
+Modelos: coleta=gpt-4.1-mini, raciocínio=gpt-4.1
+
+✅ Facial Academy — Black Vitalícia
+   esperado: 2 contradições: 'sem renovação' × FAQ de renovação automática; grupo de 1 ano somado nos anos 2 e 3
+   obtido:   {'contradicao': 2, 'lacuna': 1, 'informacao': 1} | trechos verificados: 10 | descartados: 0
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (4967, 511), 'gpt-4.1-2025-04-14': (2365, 770)} | custo ≈ US$ 0.0090
+   - [contradicao / IA] Contradição sobre renovação e recorrência do Plano Black
+   - [contradicao / IA] Valor anual apresentado para bônus de 1 ano
+   - [lacuna / Regra] A página não diz o que acontece com "Grupo de suporte no WhatsApp" quando o prazo (1 ano) acaba
+   - [informacao / Regra] Total parcelado: R$ 7.066,68 (18% acima do à vista)
+
+✅ Pilates Club
+   esperado: 1 contradição ('assinatura mensal' × 'sem mensalidade/anual de valor único') e 1 lacuna (fim dos 12 meses)
+   obtido:   {'contradicao': 1, 'lacuna': 1, 'informacao': 1} | trechos verificados: 17 | descartados: 0
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (2982, 585), 'gpt-4.1-2025-04-14': (2440, 543)} | custo ≈ US$ 0.0076
+   - [contradicao / IA] Contradição entre assinatura mensal e acesso anual sem mensalidade
+   - [lacuna / Regra] A página não diz o que acontece com "Clube (produto principal)" quando o prazo (12 meses) acaba
+   - [informacao / Regra] Total parcelado: R$ 368,64 (24% acima do à vista)
+
+✅ Super Combo Vitalício
+   esperado: sem contradição (o FAQ esclarece que o CF+ tem 12 meses); aviso leve tolerado
+   obtido:   {'contradicao': 0, 'lacuna': 1, 'informacao': 1} | trechos verificados: 16 | descartados: 2
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (3399, 646), 'gpt-4.1-2025-04-14': (2421, 1045)} | custo ≈ US$ 0.0146
+   - [lacuna / Regra] A página não diz o que acontece com "Assinatura CF+ (benefício adicional)" quando o prazo (12 meses) acaba
+   - [informacao / Regra] Total parcelado: R$ 1.311,24 (32% acima do à vista)
+
+✅ Sobremesas na Travessa
+   esperado: sem contradição e sem lacuna; só o aviso do total parcelado
+   obtido:   {'contradicao': 0, 'lacuna': 0, 'informacao': 1} | trechos verificados: 7 | descartados: 0
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (3531, 231), 'gpt-4.1-2025-04-14': (2092, 281)} | custo ≈ US$ 0.0072
+   - [informacao / Regra] Total parcelado: R$ 259,08 (32% acima do à vista)
+
+Resultado: 4 de 4 casos de acordo com o gabarito.
+Custo da rodada ≈ US$ 0.0385 (média por análise ≈ US$ 0.0096)

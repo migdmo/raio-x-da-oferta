@@ -1,0 +1,84 @@
+{
+  "componentes": [
+    {
+      "nome": "Plano Black (Facial Class Black)",
+      "tipo": "vitalicio",
+      "prazo": "vitalício",
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Seu acesso vitalício ao plano mais completo, o Plano Black da Facial Class: a plataforma de HOF da Facial Academy, com centenas de aulas, uma aula nova toda semana, dezenas de formações já disponíveis e acesso às novas formações.",
+        "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+        "Facial Class Black para sempre: +320 aulas e uma aula nova toda semana R$ 4.997/ano",
+        "Não alunos\n\n12x de\nR$ 588,89\nou R$ 5.997 à vista",
+        "Como faço para cancelar minha assinatura?\nNa assinatura anual e Black, você permanece pelo período de 1 ano e, depois disso, a renovação é automática. Não há reembolso para períodos parcialmente não utilizados. Para cancelar, acesse o painel financeiro na plataforma ou fale com o suporte.",
+        "Plano Anual Black: R$ 4.997,00 à vista. Nesta Black Friday, o Black Vitalício sai por pagamento único — veja a oferta."
+      ],
+      "sinal_de_recorrencia": true,
+      "fim_do_prazo_explicado": true
+    },
+    {
+      "nome": "Grupo de suporte no WhatsApp",
+      "tipo": "com_prazo",
+      "prazo": "1 ano",
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores R$ 3.997/ano",
+        "1 ano de acesso ao grupo",
+        "No Plano Black você entra no grupo de suporte no WhatsApp com o Dr. Wagner Baseggio, a Dra. Camila Dias e os professores tutores, que respondem às suas dúvidas clínicas. Na Black Vitalícia, o grupo vem incluso."
+      ],
+      "sinal_de_recorrencia": true,
+      "fim_do_prazo_explicado": true
+    }
+  ],
+  "alertas": [
+    {
+      "tipo": "contradicao",
+      "origem": "IA",
+      "titulo": "Contradição sobre renovação e cobrança do Plano Black",
+      "explicacao": "Alguns trechos dizem que o acesso ao Plano Black é vitalício e sem renovação (1,2), mas outros sugerem cobrança anual (3) ou renovação automática após 1 ano (8), o que pode confundir o comprador.",
+      "citacoes": [
+        "Seu acesso vitalício ao plano mais completo, o Plano Black da Facial Class: a plataforma de HOF da Facial Academy, com centenas de aulas, uma aula nova toda semana, dezenas de formações já disponíveis e acesso às novas formações.",
+        "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+        "Facial Class Black para sempre: +320 aulas e uma aula nova toda semana R$ 4.997/ano",
+        "Como faço para cancelar minha assinatura?\nNa assinatura anual e Black, você permanece pelo período de 1 ano e, depois disso, a renovação é automática. Não há reembolso para períodos parcialmente não utilizados. Para cancelar, acesse o painel financeiro na plataforma ou fale com o suporte."
+      ]
+    },
+    {
+      "tipo": "contradicao",
+      "origem": "IA",
+      "titulo": "Confusão entre Plano Black Anual e Black Vitalício",
+      "explicacao": "A página menciona tanto um 'Plano Anual Black' quanto um 'Black Vitalício', mas não deixa claro se as regras de renovação e cobrança se aplicam a ambos ou só a um deles, podendo confundir o comprador sobre qual está adquirindo.",
+      "citacoes": [
+        "Como faço para cancelar minha assinatura?\nNa assinatura anual e Black, você permanece pelo período de 1 ano e, depois disso, a renovação é automática. Não há reembolso para períodos parcialmente não utilizados. Para cancelar, acesse o painel financeiro na plataforma ou fale com o suporte.",
+        "Plano Anual Black: R$ 4.997,00 à vista. Nesta Black Friday, o Black Vitalício sai por pagamento único — veja a oferta."
+      ]
+    },
+    {
+      "tipo": "informacao",
+      "origem": "Regra",
+      "titulo": "Total parcelado: R$ 7.066,68 (18% acima do à vista)",
+      "explicacao": "12x de R$ 588,89 somam R$ 7.066,68, contra R$ 5.997,00 à vista. Mostre o total ao lado da parcela.",
+      "citacoes": []
+    }
+  ],
+  "resumo": {
+    "Para sempre": "Plano Black (Facial Class Black)",
+    "Expira": "Grupo de suporte no WhatsApp (1 ano)",
+    "Renova": "Não, segundo a configuração da oferta.",
+    "Total": "R$ 5.997,00 à vista ou 12x de R$ 588,89 = R$ 7.066,68",
+    "Sem informação de prazo": ""
+  },
+  "trechos": [
+    "Seu acesso vitalício ao plano mais completo, o Plano Black da Facial Class: a plataforma de HOF da Facial Academy, com centenas de aulas, uma aula nova toda semana, dezenas de formações já disponíveis e acesso às novas formações.",
+    "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+    "Facial Class Black para sempre: +320 aulas e uma aula nova toda semana R$ 4.997/ano",
+    "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores R$ 3.997/ano",
+    "1 ano de acesso ao grupo",
+    "Alunos e Ex-alunos\n\n12x de\nR$ 486,85\nou R$ 4.997 à vista",
+    "Não alunos\n\n12x de\nR$ 588,89\nou R$ 5.997 à vista",
+    "Como faço para cancelar minha assinatura?\nNa assinatura anual e Black, você permanece pelo período de 1 ano e, depois disso, a renovação é automática. Não há reembolso para períodos parcialmente não utilizados. Para cancelar, acesse o painel financeiro na plataforma ou fale com o suporte.",
+    "Plano Anual Black: R$ 4.997,00 à vista. Nesta Black Friday, o Black Vitalício sai por pagamento único — veja a oferta.",
+    "No Plano Black você entra no grupo de suporte no WhatsApp com o Dr. Wagner Baseggio, a Dra. Camila Dias e os professores tutores, que respondem às suas dúvidas clínicas. Na Black Vitalícia, o grupo vem incluso."
+  ],
+  "citacoes_descartadas": []
+}

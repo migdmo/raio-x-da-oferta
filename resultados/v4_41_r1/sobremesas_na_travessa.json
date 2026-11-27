@@ -1,0 +1,50 @@
+{
+  "componentes": [
+    {
+      "nome": "Produto principal",
+      "tipo": "com_prazo",
+      "prazo": "1 ano",
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "1 ano de acesso",
+        "Você tem 1 ano de acesso a partir da data do pagamento.",
+        "Cartão de crédito em até 12x de R$ 21,59, Pix ou boleto. À vista, o valor é R$ 197.",
+        "Cartão de crédito em até 12x de R$ 21,59, Pix ou boleto.",
+        "À vista, o valor é R$ 197.",
+        "12x de R$ 21,59 ou R$ 197 à vista",
+        "Cartão de crédito em até 12x de R$ 21,59"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    }
+  ],
+  "alertas": [
+    {
+      "tipo": "informacao",
+      "origem": "Regra",
+      "titulo": "Total parcelado: R$ 259,08 (32% acima do à vista)",
+      "explicacao": "12x de R$ 21,59 somam R$ 259,08, contra R$ 197,00 à vista. Mostre o total ao lado da parcela.",
+      "citacoes": []
+    }
+  ],
+  "resumo": {
+    "Para sempre": "Nada é descrito como vitalício.",
+    "Expira": "Produto principal (1 ano)",
+    "Renova": "Não, segundo a configuração da oferta.",
+    "Total": "R$ 197,00 à vista ou 12x de R$ 21,59 = R$ 259,08",
+    "Sem informação de prazo": ""
+  },
+  "trechos": [
+    "1 ano de acesso",
+    "Você tem 1 ano de acesso a partir da data do pagamento.",
+    "Cartão de crédito em até 12x de R$ 21,59, Pix ou boleto. À vista, o valor é R$ 197.",
+    "Cartão de crédito em até 12x de R$ 21,59, Pix ou boleto.",
+    "À vista, o valor é R$ 197.",
+    "12x de R$ 21,59 ou R$ 197 à vista",
+    "Cartão de crédito em até 12x de R$ 21,59",
+    "À vista, o valor é R$ 197.",
+    "Você tem 1 ano de acesso a partir da data do pagamento.",
+    "Você tem 1 ano de acesso a partir da data do pagamento."
+  ],
+  "citacoes_descartadas": []
+}

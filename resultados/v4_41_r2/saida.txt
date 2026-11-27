@@ -1,0 +1,32 @@
+Modelos: coleta=gpt-4.1-mini, raciocínio=gpt-4.1
+
+✅ Facial Academy — Black Vitalícia
+   esperado: 2 contradições: 'sem renovação' × FAQ de renovação automática; grupo de 1 ano somado nos anos 2 e 3
+   obtido:   {'contradicao': 2, 'lacuna': 0, 'informacao': 1} | trechos verificados: 10 | descartados: 0
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (4967, 511), 'gpt-4.1-2025-04-14': (2365, 764)} | custo ≈ US$ 0.0122
+   - [contradicao / IA] Contradição sobre renovação e cobrança do Plano Black
+   - [contradicao / IA] Confusão entre Plano Black Anual e Black Vitalício
+   - [informacao / Regra] Total parcelado: R$ 7.066,68 (18% acima do à vista)
+
+✅ Pilates Club
+   esperado: 1 contradição ('assinatura mensal' × 'sem mensalidade/anual de valor único') e 1 lacuna (fim dos 12 meses)
+   obtido:   {'contradicao': 1, 'lacuna': 1, 'informacao': 1} | trechos verificados: 12 | descartados: 0
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (2982, 444), 'gpt-4.1-2025-04-14': (2303, 458)} | custo ≈ US$ 0.0093
+   - [contradicao / IA] Contradição sobre recorrência: assinatura mensal vs. acesso anual sem renovação
+   - [lacuna / Regra] A página não diz o que acontece com "Clube (produto principal)" quando o prazo (12 meses) acaba
+   - [informacao / Regra] Total parcelado: R$ 368,64 (24% acima do à vista)
+
+✅ Super Combo Vitalício
+   esperado: sem contradição (o FAQ esclarece que o CF+ tem 12 meses); aviso leve tolerado
+   obtido:   {'contradicao': 0, 'lacuna': 0, 'informacao': 1} | trechos verificados: 18 | descartados: 1
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (3399, 760), 'gpt-4.1-2025-04-14': (2562, 1042)} | custo ≈ US$ 0.0151
+   - [informacao / Regra] Total parcelado: R$ 1.311,24 (32% acima do à vista)
+
+✅ Sobremesas na Travessa
+   esperado: sem contradição e sem lacuna; só o aviso do total parcelado
+   obtido:   {'contradicao': 0, 'lacuna': 0, 'informacao': 1} | trechos verificados: 11 | descartados: 0
+   tokens (entrada, saída): {'gpt-4.1-mini-2025-04-14': (3531, 365), 'gpt-4.1-2025-04-14': (2224, 356)} | custo ≈ US$ 0.0083
+   - [informacao / Regra] Total parcelado: R$ 259,08 (32% acima do à vista)
+
+Resultado: 4 de 4 casos de acordo com o gabarito.
+Custo da rodada ≈ US$ 0.0449 (média por análise ≈ US$ 0.0112)

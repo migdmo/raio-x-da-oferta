@@ -1,0 +1,137 @@
+{
+  "componentes": [
+    {
+      "nome": "Plano Black da Facial Class (produto principal)",
+      "tipo": "vitalicio",
+      "prazo": "vitalício",
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Assinatura vitalícia do Plano Black da Facial Class",
+        "Seu acesso vitalício ao plano mais completo, o Plano Black da Facial Class",
+        "Garantir acesso vitalício",
+        "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+        "Durante a Black Friday\n\nTudo o que você leva\ncom um pagamento único.\nFacial Class Black para sempre: +320 aulas e uma aula nova toda semana R$ 4.997/ano",
+        "12 formações completas e todas as que ainda vamos lançar R$ 18.964/ano",
+        "Alunos e Ex-alunos\n\n12x de\nR$ 486,85\nou R$ 4.997 à vista",
+        "Não alunos\n\n12x de\nR$ 588,89\nou R$ 5.997 à vista"
+      ],
+      "sinal_de_recorrencia": true,
+      "fim_do_prazo_explicado": true
+    },
+    {
+      "nome": "Grupo de suporte no WhatsApp",
+      "tipo": "com_prazo",
+      "prazo": "1 ano",
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "1 ano de acesso ao grupo",
+        "Vendido à parte por R$ 3.997 por ano aqui, incluso",
+        "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores R$ 3.997/ano"
+      ],
+      "sinal_de_recorrencia": true,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Passaporte do Scale Experience, presencial",
+      "tipo": "com_prazo",
+      "prazo": null,
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Passaporte do Scale Experience, presencial em São Paulo R$ 1.200"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    }
+  ],
+  "alertas": [
+    {
+      "tipo": "contradicao",
+      "origem": "IA",
+      "titulo": "Renovação automática mencionada para Plano Black",
+      "explicacao": "O trecho [35] afirma que na assinatura anual e Black a renovação é automática após 1 ano, enquanto outros trechos ([1], [2], [3], [4], [5], [29], [30]) deixam claro que o acesso é vitalício, com pagamento único e sem renovação. Isso pode confundir o comprador sobre a existência de renovação automática.",
+      "citacoes": [
+        "Assinatura vitalícia do Plano Black da Facial Class",
+        "Seu acesso vitalício ao plano mais completo, o Plano Black da Facial Class",
+        "Garantir acesso vitalício",
+        "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+        "Durante a Black Friday\n\nTudo o que você leva\ncom um pagamento único.\nFacial Class Black para sempre: +320 aulas e uma aula nova toda semana R$ 4.997/ano",
+        "12 formações completas e todas as que ainda vamos lançar R$ 18.964/ano",
+        "Como faço para cancelar minha assinatura?\nNa assinatura anual e Black, você permanece pelo período de 1 ano e, depois disso, a renovação é automática. Não há reembolso para períodos parcialmente não utilizados. Para cancelar, acesse o painel financeiro na plataforma ou fale com o suporte."
+      ]
+    },
+    {
+      "tipo": "contradicao",
+      "origem": "IA",
+      "titulo": "Uso do termo 'assinatura' para acesso vitalício",
+      "explicacao": "Os trechos [1] e [7] usam o termo 'assinatura' para descrever um acesso vitalício, o que pode gerar dúvida, já que 'assinatura' normalmente sugere cobrança recorrente. Outros trechos deixam claro que é pagamento único e vitalício.",
+      "citacoes": [
+        "Assinatura vitalícia do Plano Black da Facial Class",
+        "Certificado liberado após 3 meses de assinatura.",
+        "Pagamento único. Sem mensalidade, sem renovação, sem reajuste."
+      ]
+    },
+    {
+      "tipo": "lacuna",
+      "origem": "Regra",
+      "titulo": "A página não diz o que acontece com \"Grupo de suporte no WhatsApp\" quando o prazo (1 ano) acaba",
+      "explicacao": "A página fala em assinatura, plano ou valor por período, mas não diz se, no fim do prazo, o acesso termina, renova ou gera nova cobrança. O comprador fica sem saber.",
+      "citacoes": [
+        "1 ano de acesso ao grupo",
+        "Vendido à parte por R$ 3.997 por ano aqui, incluso",
+        "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores R$ 3.997/ano"
+      ]
+    },
+    {
+      "tipo": "informacao",
+      "origem": "Regra",
+      "titulo": "Total parcelado: R$ 7.066,68 (18% acima do à vista)",
+      "explicacao": "12x de R$ 588,89 somam R$ 7.066,68, contra R$ 5.997,00 à vista. Mostre o total ao lado da parcela.",
+      "citacoes": []
+    }
+  ],
+  "resumo": {
+    "Para sempre": "Plano Black da Facial Class (produto principal)",
+    "Expira": "Grupo de suporte no WhatsApp (1 ano); Passaporte do Scale Experience, presencial",
+    "Renova": "Não, segundo a configuração da oferta.",
+    "Total": "R$ 5.997,00 à vista ou 12x de R$ 588,89 = R$ 7.066,68",
+    "Sem informação de prazo": ""
+  },
+  "trechos": [
+    "Assinatura vitalícia do Plano Black da Facial Class",
+    "Seu acesso vitalício ao plano mais completo, o Plano Black da Facial Class",
+    "Garantir acesso vitalício",
+    "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+    "Pagamento único. Sem mensalidade, sem renovação, sem reajuste.",
+    "Acesso pelo app oficial da Facial Academy, no celular ou no computador, com download para assistir offline.",
+    "Certificado liberado após 3 meses de assinatura.",
+    "1 ano de acesso ao grupo",
+    "Vendido à parte por R$ 3.997 por ano aqui, incluso",
+    "Formações e bônus\tAno 1\tAno 2\tAno 3",
+    "Facial Class Black\nAssinatura anual: +320 aulas e uma aula nova toda semana\tR$ 4.997,00\tR$ 4.997,00\tR$ 4.997,00",
+    "Bioestimuladores PRO\tR$ 1.997,00\tR$ 1.997,00\tR$ 1.997,00",
+    "Profhilo\tR$ 1.997,00\tR$ 1.997,00\tR$ 1.997,00",
+    "Marketing Criativo\tR$ 997,00\tR$ 997,00\tR$ 997,00",
+    "Ultraformer Facial\tR$ 1.997,00\tR$ 1.997,00\tR$ 1.997,00",
+    "Facial Planning\tR$ 1.997,00\tR$ 1.997,00\tR$ 1.997,00",
+    "Como atrair seguidores e transformá-los em pacientes\tR$ 997,00\tR$ 997,00\tR$ 997,00",
+    "Intercorrências na HOF\tR$ 1.997,00\tR$ 1.997,00\tR$ 1.997,00",
+    "Expert em Lábios 2.0\tR$ 1.997,00\tR$ 1.997,00\tR$ 1.997,00",
+    "Como captar e converter clientes todos os dias\tR$ 997,00\tR$ 997,00\tR$ 997,00",
+    "Vendas 10x na HOF\tR$ 997,00\tR$ 997,00\tR$ 997,00",
+    "Fotografia na HOF\tR$ 997,00\tR$ 997,00\tR$ 997,00",
+    "HArmonyCa Performance\tR$ 1.997,00\tR$ 1.997,00\tR$ 1.997,00",
+    "Passaporte do Scale Experience, presencial\tR$ 1.200,00\t—\t—",
+    "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores\tR$ 3.997,00\tR$ 3.997,00\tR$ 3.997,00",
+    "Voucher na Dra. Cherie\t10% de desconto",
+    "Total\tR$ 29.158,00\tR$ 27.958,00\tR$ 27.958,00",
+    "Acumulado\tR$ 29.158,00\tR$ 57.116,00\tR$ 85.074,00",
+    "Durante a Black Friday\n\nTudo o que você leva\ncom um pagamento único.\nFacial Class Black para sempre: +320 aulas e uma aula nova toda semana R$ 4.997/ano",
+    "12 formações completas e todas as que ainda vamos lançar R$ 18.964/ano",
+    "Passaporte do Scale Experience, presencial em São Paulo R$ 1.200",
+    "Grupo de suporte no WhatsApp com o Dr. Wagner, a Dra. Camila e os professores tutores R$ 3.997/ano",
+    "Alunos e Ex-alunos\n\n12x de\nR$ 486,85\nou R$ 4.997 à vista",
+    "Não alunos\n\n12x de\nR$ 588,89\nou R$ 5.997 à vista",
+    "Como faço para cancelar minha assinatura?\nNa assinatura anual e Black, você permanece pelo período de 1 ano e, depois disso, a renovação é automática. Não há reembolso para períodos parcialmente não utilizados. Para cancelar, acesse o painel financeiro na plataforma ou fale com o suporte."
+  ],
+  "citacoes_descartadas": []
+}

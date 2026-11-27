@@ -1,0 +1,161 @@
+{
+  "componentes": [
+    {
+      "nome": "Super Combo (produto principal)",
+      "tipo": "vitalicio",
+      "prazo": null,
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Super Combo\nVitalício",
+        "VITALÍCIO\nPor que essa Black é diferente\nA última Black com acesso vitalício.",
+        "Nesta Black\nAté 30/11\n✓\nAcesso vitalício a 8 produtos\n✓\n2 cursos novos já inclusos, com acesso vitalício\n✓\n12 meses de assinatura do CF+ inclusos",
+        "Os 8 produtos do Super Combo ficam disponíveis para você sem prazo de expiração, incluindo atualizações futuras desses cursos."
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Violão Agora Vai (curso)",
+      "tipo": "vitalicio",
+      "prazo": null,
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "O ponto de partida\nAcesso vitalício"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "O Mapa da Técnica (curso)",
+      "tipo": "vitalicio",
+      "prazo": null,
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Novo curso\nAcesso vitalício\nO Mapa da Técnica"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Fingerstyle Lab (curso)",
+      "tipo": "vitalicio",
+      "prazo": null,
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Novo curso\nAcesso vitalício\nFingerstyle Lab"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Cifrabook Continuum (bônus)",
+      "tipo": "vitalicio",
+      "prazo": null,
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Acesso vitalício\nCifrabook Continuum"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Cifrabook Room for Squares (bônus)",
+      "tipo": "vitalicio",
+      "prazo": null,
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Acesso vitalício\nCifrabook Room for Squares"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Arquivo Close Friends (bônus)",
+      "tipo": "vitalicio",
+      "prazo": null,
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Acesso vitalício\nArquivo Close Friends"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "Clube do Fingerstyle (bônus)",
+      "tipo": "vitalicio",
+      "prazo": null,
+      "renovacao": "nao_renova",
+      "citacoes": [
+        "Acesso vitalício\nClube do Fingerstyle"
+      ],
+      "sinal_de_recorrencia": false,
+      "fim_do_prazo_explicado": false
+    },
+    {
+      "nome": "CF+ Close Friends Plus (bônus/assinatura)",
+      "tipo": "com_prazo",
+      "prazo": "12 meses",
+      "renovacao": "nao_informado",
+      "citacoes": [
+        "Nova versão\n12 meses de acesso\nCF+ Close Friends Plus",
+        "Nesta Black\nAté 30/11\n✓\nAcesso vitalício a 8 produtos\n✓\n2 cursos novos já inclusos, com acesso vitalício\n✓\n12 meses de assinatura do CF+ inclusos",
+        "12 meses de assinatura do CF+ inclusos",
+        "O CF+ é um benefício adicional com 12 meses de acesso, com aulas semanais, encontros ao vivo e conteúdos exclusivos."
+      ],
+      "sinal_de_recorrencia": true,
+      "fim_do_prazo_explicado": false
+    }
+  ],
+  "alertas": [
+    {
+      "tipo": "lacuna",
+      "origem": "Regra",
+      "titulo": "A página não diz o que acontece com \"CF+ Close Friends Plus (bônus/assinatura)\" quando o prazo (12 meses) acaba",
+      "explicacao": "A página fala em assinatura, plano ou valor por período, mas não diz se, no fim do prazo, o acesso termina, renova ou gera nova cobrança. O comprador fica sem saber.",
+      "citacoes": [
+        "Nova versão\n12 meses de acesso\nCF+ Close Friends Plus",
+        "Nesta Black\nAté 30/11\n✓\nAcesso vitalício a 8 produtos\n✓\n2 cursos novos já inclusos, com acesso vitalício\n✓\n12 meses de assinatura do CF+ inclusos",
+        "12 meses de assinatura do CF+ inclusos",
+        "O CF+ é um benefício adicional com 12 meses de acesso, com aulas semanais, encontros ao vivo e conteúdos exclusivos."
+      ]
+    },
+    {
+      "tipo": "informacao",
+      "origem": "Regra",
+      "titulo": "Total parcelado: R$ 1.311,24 (32% acima do à vista)",
+      "explicacao": "12x de R$ 109,27 somam R$ 1.311,24, contra R$ 997,00 à vista. Mostre o total ao lado da parcela.",
+      "citacoes": []
+    }
+  ],
+  "resumo": {
+    "Para sempre": "Super Combo (produto principal); Violão Agora Vai (curso); O Mapa da Técnica (curso); Fingerstyle Lab (curso); Cifrabook Continuum (bônus); Cifrabook Room for Squares (bônus); Arquivo Close Friends (bônus); Clube do Fingerstyle (bônus)",
+    "Expira": "CF+ Close Friends Plus (bônus/assinatura) (12 meses)",
+    "Renova": "Não, segundo a configuração da oferta.",
+    "Total": "R$ 997,00 à vista ou 12x de R$ 109,27 = R$ 1.311,24",
+    "Sem informação de prazo": ""
+  },
+  "trechos": [
+    "Super Combo\nVitalício",
+    "O ponto de partida\nAcesso vitalício",
+    "Novo curso\nAcesso vitalício\nO Mapa da Técnica",
+    "Novo curso\nAcesso vitalício\nFingerstyle Lab",
+    "Nova versão\n12 meses de acesso\nCF+ Close Friends Plus",
+    "Acesso vitalício\nCifrabook Continuum",
+    "Acesso vitalício\nCifrabook Room for Squares",
+    "Acesso vitalício\nArquivo Close Friends",
+    "Acesso vitalício\nClube do Fingerstyle",
+    "VITALÍCIO\nPor que essa Black é diferente\nA última Black com acesso vitalício.",
+    "Nesta Black\nAté 30/11\n✓\nAcesso vitalício a 8 produtos\n✓\n2 cursos novos já inclusos, com acesso vitalício\n✓\n12 meses de assinatura do CF+ inclusos",
+    "Depois da Black\nA partir de 2027\n✕\nAcesso por tempo determinado\n✕\nCursos novos vendidos separadamente\n✕\nCF+ contratado à parte",
+    "12x R$ 109,27\nou R$ 997,00 à vista",
+    "Investimento\n12x R$ 109,27\nou R$ 997,00 à vista",
+    "De R$ 4.036,80 · Por apenas\n12x R$ 109,27\nou R$ 997,00 à vista",
+    "12 meses de assinatura do CF+ inclusos",
+    "O CF+ é um benefício adicional com 12 meses de acesso, com aulas semanais, encontros ao vivo e conteúdos exclusivos.",
+    "Cartão de crédito em até 12x, Pix ou boleto. O pagamento é processado com segurança pela Hotmart.",
+    "Os 8 produtos do Super Combo ficam disponíveis para você sem prazo de expiração, incluindo atualizações futuras desses cursos."
+  ],
+  "citacoes_descartadas": [
+    "Acesso vitalício\nIntensivo Blues"
+  ]
+}
