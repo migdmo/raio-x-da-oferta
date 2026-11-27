@@ -25,7 +25,7 @@ Resultado: um resumo em 4 campos (para sempre, expira, renova, total) e alertas 
 Quatro páginas reais, cada uma com um gabarito definido à mão:
 
 - **Placar estrito da versão atual (v4), em 4 rodadas: 3, 3, 4 e 3 de 4 casos.** Na versão inicial, era 1 de 4.
-- **Custo:** cerca de US$ 0,01 por análise.
+- **Custo:** cerca de US$ 0,01 a 0,02 por análise.
 - **Limites:**
   - O caso Facial Academy é instável: a contradição sobre renovação aparece em 3 de 4 rodadas, mas a do bônus de 1 ano somado em 3 anos só apareceu em 1.
   - O resultado varia entre rodadas, mesmo com `temperature=0`.
